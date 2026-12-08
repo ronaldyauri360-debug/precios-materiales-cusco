@@ -49,6 +49,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .acts .pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .msg{font-size:14px;color:var(--mut);min-height:1.4em;margin-top:8px}
+.tot{margin-top:14px;padding:16px;border-radius:12px;background:var(--y);color:var(--yk)}
+.tot b{display:block;font-size:clamp(28px,4vw,36px);font-weight:800;line-height:1.1}
+.tot span{font-size:14px}
 @media(max-width:820px){.quote{grid-template-columns:minmax(0,1fr)}}
 .tbl h2{font-size:28px}
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 16px}
@@ -99,6 +102,7 @@ td.d{color:var(--mut);font-size:13px}
     </div>
     <div>
       <div class="list" id="list"></div>
+      <div class="tot" id="tot" aria-live="polite"></div>
       <div class="acts">
         <button class="pri" id="copy">Copiar lista para WhatsApp</button>
         <button id="clear">Vaciar cantidades</button>
@@ -186,10 +190,12 @@ function quote(){
   const max=Math.max(1,...rows.map(r=>r.t));
   const best=full.length?full.reduce((a,b)=>b.t<a.t?b:a):null;
   rows.sort((a,b)=>(a.miss-b.miss)||(a.t-b.t));
-  $('bars').innerHTML=sel.length?rows.map(r=>`<div class="bar${best&&r.s.id===best.s.id?' best':''}"><span class="nm">${esc(r.s.n)}</span><span class="tt num">${r.miss?'—':money(r.t)}</span><div class="tr"><div class="fl" style="width:${r.miss?0:Math.max(3,r.t/max*100)}%"></div></div>${r.miss?`<span class="ms">Le faltan ${r.miss} precio${r.miss>1?'s':''} de tu lista</span>`:''}</div>`).join(''):'<p class="sub">Pon una cantidad en algún material para ver el total por tienda.</p>';
+  $('bars').innerHTML=sel.length?rows.map(r=>`<div class="bar${best&&r.s.id===best.s.id?' best':''}"><span class="nm">${esc(r.s.n)}</span><span class="tt num">${money(r.t)}</span><div class="tr"><div class="fl" style="width:${Math.max(3,r.t/max*100)}%;${r.miss?'opacity:.45':''}"></div></div>${r.miss?`<span class="ms">Subtotal incompleto: no tiene precio de ${r.miss} material${r.miss>1?'es':''} de tu lista</span>`:''}</div>`).join(''):'<p class="sub">Pon una cantidad en algún material para ver el total por tienda.</p>';
   $('qTitle').textContent=best?`Tu lista cuesta menos en ${best.s.n}`:'Arma tu lista de compra';
   if(best&&full.length>1){const worst=full.reduce((a,b)=>b.t>a.t?b:a);const d=worst.t-best.t;$('save').innerHTML=`Ahorras <b class="num">${money(d)}</b> comprando en ${esc(best.s.n)} en vez de ${esc(worst.s.n)}.`;$('save').style.display=''}
   else $('save').style.display='none';
+  let tl=0,nl=0;sel.forEach(i=>{const l=low(i);if(l)tl+=l*i.q;else nl++});
+  $('tot').innerHTML=sel.length?`<span>Total de tu lista (${sel.reduce((a,i)=>a+i.q,0)} unidades)</span><b class="num">${money(tl)}</b><span>${best?`En una sola tienda: ${esc(best.s.n)}, ${money(best.t)}.`:'Comprando cada material donde está más barato.'}${nl?` Sin precio para ${nl} material${nl>1?'es':''}.`:''}</span>`:'<span>Total de tu lista</span><b class="num">S/ 0.00</b><span>Pon cantidades arriba para calcularlo.</span>';
   $('list').innerHTML=S.items.map(i=>{const l=low(i);return`<div class="li"><label for="q-${i.id}">${esc(i.n)}<small>${esc(i.u)}${l?' · desde '+money(l):''}</small></label><input id="q-${i.id}" data-q="${i.id}" type="number" min="0" step="1" inputmode="numeric" value="${i.q||''}" placeholder="0" aria-label="Cantidad de ${esc(i.n)}"></div>`}).join('');
 }
 function table(){
@@ -219,6 +225,7 @@ $('t').addEventListener('click',e=>{const td=e.target.closest('td.p');if(td)edit
 $('t').addEventListener('keydown',e=>{const td=e.target.closest('td.p');if(td&&e.key==='Enter'&&e.target===td)edit(td)});
 $('cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){cat=b.dataset.c;table()}});
 $('q').addEventListener('input',table);
+$('list').addEventListener('input',e=>{const id=e.target.dataset.q;if(!id)return;const it=S.items.find(x=>x.id===id);it.q=Math.max(0,parseInt(e.target.value)||0);save();clearTimeout(window.__qt);window.__qt=setTimeout(()=>{const a=document.activeElement&&document.activeElement.id;quote();if(a){const el=document.getElementById(a);if(el){el.focus();const v=el.value;el.value='';el.value=v}}},400)});
 $('list').addEventListener('change',e=>{const id=e.target.dataset.q;if(!id)return;const it=S.items.find(x=>x.id===id);it.q=Math.max(0,parseInt(e.target.value)||0);save();quote()});
 $('clear').addEventListener('click',()=>{S.items.forEach(i=>i.q=0);save();quote()});
 $('reset').addEventListener('click',()=>{const q={};S.items.forEach(i=>q[i.id]=i.q);const lc=S.loc,ds=S.dis;S=clone(BASE);S.loc=lc;S.dis=ds;S.items.forEach(i=>{if(q[i.id]!==undefined)i.q=q[i.id]});save();all();$('msg').textContent='Precios restaurados.'});
