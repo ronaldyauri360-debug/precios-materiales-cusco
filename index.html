@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Precios de materiales Cusco</title>
+<meta name="description" content="Compara precios de cemento, fierro, alambre y planchas en Sodimac Cusco, Sodimac Lima y Promart Lima. Arma tu lista de compra, mira dónde te sale más barato y cópiala para WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#16181a,#eef0f1);--mut:light-dark(#5d6267,#a6acb2);--line:light-dark(#dfe2e5,#2d3236);--card:light-dark(#f4f5f6,#1b1f22);--y:#ffcf1f;--yk:#16181a;--hi:light-dark(#fff3b8,#4a3f0c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;padding:0 16px;border:1.5px solid var(--ink);background:var(--bg);border-radius:8px;cursor:pointer;font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{background:var(--y);color:var(--yk)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+.top h1{font-size:clamp(32px,5vw,48px)}
+.top p{margin:8px 0 0;max-width:62ch}
+.facts{display:flex;gap:28px;flex-wrap:wrap}
+.facts b{display:block;font-size:28px;font-weight:800;line-height:1}
+.facts span{font-size:13px}
+.loc{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px;font-weight:600}
+.loc select{min-height:44px;padding:0 12px;border:2px solid var(--yk);border-radius:8px;background:#fff;color:var(--yk);font-size:16px;font-weight:600}
+.quote{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+.quote h2{font-size:28px;margin-bottom:6px}
+.sub{color:var(--mut);margin:0 0 18px;font-size:15px}
+.bars{display:grid;gap:14px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.bar .nm{font-weight:600}
+.bar .tt{font-weight:800;font-size:20px}
+.bar .tr{grid-column:1/-1;height:26px;background:var(--card);border-radius:6px;overflow:hidden}
+.bar .fl{height:100%;background:var(--mut);border-radius:6px;transition:width .35s}
+.bar.best .fl{background:var(--y)}
+.bar.best .nm::after{content:" · más barato";color:var(--mut);font-weight:400}
+.bar .ms{grid-column:1/-1;font-size:13px;color:var(--mut)}
+.save{margin-top:18px;padding:14px 16px;border-left:6px solid var(--y);background:var(--card);border-radius:0 8px 8px 0}
+.list{background:var(--card);border-radius:12px;padding:16px}
+.li{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.li:last-child{border-bottom:0}
+.li small{display:block;color:var(--mut);font-size:13px}
+.li input{width:100%;min-height:44px;font-size:16px;text-align:right;padding:0 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.acts .pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.msg{font-size:14px;color:var(--mut);min-height:1.4em;margin-top:8px}
+@media(max-width:820px){.quote{grid-template-columns:minmax(0,1fr)}}
+.tbl h2{font-size:28px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 16px}
+.tools input{min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px;flex:1 1 220px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;border-color:var(--line)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+thead th{font-size:13px;font-weight:600;color:var(--mut);text-align:right;background:var(--card)}
+thead th:first-child{text-align:left}
+td.m{min-width:200px}
+td.m small{display:block;color:var(--mut);font-size:13px}
+td.p{cursor:pointer}
+td.p:hover{outline:2px solid var(--line);outline-offset:-2px}
+td.low{background:var(--hi);font-weight:800}
+td.na{color:var(--mut)}
+td.p input{width:84px;min-height:36px;font-size:16px;text-align:right;border:1.5px solid var(--ink);border-radius:6px;background:var(--bg)}
+td.d{color:var(--mut);font-size:13px}
+.tag{font-size:12px;color:var(--mut);display:block;font-weight:400}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:20px;font-size:14px;color:var(--mut)}
+.notes b{color:var(--ink)}
+.notes a{color:inherit}
+.add{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.add input,.add select{min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px}
+.add input{flex:1 1 220px}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <div>
+      <h1>Precios de materiales de construcción</h1>
+      <p>Compara cemento, fierro y más entre tiendas, arma tu lista y mira dónde te sale más barato.</p>
+      <div class="loc"><label for="loc">Tu ubicación</label><select id="loc"></select><select id="dis" aria-label="Distrito"></select></div>
+    </div>
+    <div class="facts" id="facts"></div>
+  </div>
+</header>
+<section class="band">
+  <div class="wrap quote">
+    <div>
+      <h2 id="qTitle">Tu lista cuesta menos en…</h2>
+      <p class="sub">Total de la lista de compra en cada tienda. Cambia las cantidades y se recalcula.</p>
+      <div class="bars" id="bars"></div>
+      <div class="save" id="save"></div>
+    </div>
+    <div>
+      <div class="list" id="list"></div>
+      <div class="acts">
+        <button class="pri" id="copy">Copiar lista para WhatsApp</button>
+        <button id="clear">Vaciar cantidades</button>
+      </div>
+      <div class="msg" id="msg" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+<section class="band tbl" style="padding-top:0">
+  <div class="wrap">
+    <h2>Precios por tienda</h2>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Buscar material (ej. fierro 1/2)" aria-label="Buscar material">
+      <div class="chips" id="cats"></div>
+    </div>
+    <div class="scroll"><table id="t"></table></div>
+    <div class="add">
+      <input id="newStore" placeholder="Nombre de otra ferretería" aria-label="Nombre de otra ferretería">
+      <select id="newCiu" aria-label="Ciudad de la tienda"></select>
+      <input id="newDis" placeholder="Distrito (ej. Wanchaq)" aria-label="Distrito de la tienda">
+      <button id="addStore">Agregar tienda</button>
+      <button id="reset">Restaurar precios originales</button>
+    </div>
+    <div class="notes">
+      <p><b>Cómo usarla.</b> Elige tu ciudad y distrito arriba para ver solo las tiendas cercanas; el enlace "Ver en mapa" abre Google Maps. Toca cualquier precio para corregirlo o llenarlo; el más bajo de cada fila se marca en amarillo. Tus cambios se guardan solo en este navegador.</p>
+      <p><b>De dónde salen.</b> Sodimac Cusco: precios de su web con entrega en Santiago (Cusco), 7 de diciembre de 2026. Promart con ubicación en Cusco no ofrecía cemento en bolsa ni fierro online ese día. Sodimac Lima y Promart Lima: precios publicados en sus webs, diciembre de 2026 (<a href="https://www.sodimac.com.pe/sodimac-pe/lista/CATG15056/Cemento">cemento Sodimac</a>, <a href="https://www.sodimac.com.pe/sodimac-pe/lista/CATG14477/Fierro">fierro Sodimac</a>, <a href="https://www.promart.pe/l/fierros-aceros-arequipa">fierro Promart</a>, <a href="https://www.promart.pe/cementos-sol">cemento Promart</a>). Pueden cambiar cada semana.</p>
+      <p><b>¿Tienes una ferretería?</b> Agrega tu tienda y tus precios abajo para compararlos. Pronto sumaremos ferreterías de Cusco verificadas.</p>
+    </div>
+  </div>
+</section>
+<script>
+{
+const KEY='comparador-materiales-v1';
+const BASE={
+ stores:[{id:'sodc',n:'Sodimac Cusco',k:'Web, entrega en Cusco',ciu:['Cusco'],d:''},{id:'sod',n:'Sodimac Lima',k:'Web, Lima',ciu:['Lima'],d:''},{id:'pro',n:'Promart Lima',k:'Web, Lima',ciu:['Lima'],d:''}],
+ items:[
+  {id:'c1',n:'Cemento Sol Portland Tipo I',u:'bolsa 42.5 kg',c:'Cemento',p:{sod:30.90,pro:31.50},q:0},
+  {id:'c2',n:'Cemento APU Tipo GU',u:'bolsa 42.5 kg',c:'Cemento',p:{sod:28.60},q:0},
+  {id:'c3',n:'Cemento Andino Ultra HS',u:'bolsa 42.5 kg',c:'Cemento',p:{sod:33.50},q:0},
+  {id:'c5',n:'Cemento Yura Frontera GU',u:'bolsa 42.5 kg',c:'Cemento',p:{sodc:29.00},q:0},
+  {id:'c6',n:'Cemento CBB IP',u:'bolsa 42.5 kg',c:'Cemento',p:{sodc:30.00},q:0},
+  {id:'f12a',n:'Fierro 1/2" × 9 m Aceros Arequipa',u:'varilla',c:'Fierro',p:{sodc:34.11,sod:36.35,pro:35.98},q:15},
+  {id:'f12s',n:'Fierro 1/2" × 9 m Siderperú',u:'varilla',c:'Fierro',p:{sodc:34.80,sod:33.82},q:0},
+  {id:'f38a',n:'Fierro 3/8" × 9 m Aceros Arequipa',u:'varilla',c:'Fierro',p:{sodc:19.58,sod:20.07},q:20},
+  {id:'f38s',n:'Fierro 3/8" × 9 m Siderperú',u:'varilla',c:'Fierro',p:{sodc:19.60,sod:18.86},q:0},
+  {id:'f58a',n:'Fierro 5/8" × 9 m Aceros Arequipa',u:'varilla',c:'Fierro',p:{sod:56.22},q:0},
+  {id:'f58s',n:'Fierro 5/8" × 9 m Siderperú',u:'varilla',c:'Fierro',p:{sodc:53.70},q:0},
+  {id:'f34a',n:'Fierro 3/4" × 9 m Aceros Arequipa',u:'varilla',c:'Fierro',p:{sodc:79.84,sod:83.02},q:0},
+  {id:'al1',n:'Alambre recocido N.° 16 Prodac',u:'1 kg',c:'Otros',p:{sodc:8.90},q:0},
+  {id:'al16',n:'Alambre recocido N.° 16 Aceros Arequipa',u:'rollo 100 kg',c:'Otros',p:{sod:355},q:0},
+  {id:'sb6',n:'Plancha fibrocemento Superboard 6 mm',u:'1.22 × 2.44 m',c:'Otros',p:{sod:59},q:0}
+ ]};
+const clone=o=>JSON.parse(JSON.stringify(o));
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))||clone(BASE)}catch(e){S=clone(BASE)}
+BASE.stores.forEach((b,i)=>{const s=S.stores.find(x=>x.id===b.id);if(s){s.n=b.n;s.k=b.k;s.ciu=b.ciu}else S.stores.splice(i,0,clone(b))});
+BASE.items.forEach((b,i)=>{const it=S.items.find(x=>x.id===b.id);if(!it)S.items.splice(i,0,clone(b));else for(const k in b.p)if(!(k in it.p))it.p[k]=b.p[k]});
+S.stores.forEach(s=>{if(!s.ciu){s.ciu=['Cusco'];s.d=s.d||''}});
+if(!S.loc)S.loc='Todas';if(S.dis===undefined)S.dis='';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=v=>'S/ '+v.toLocaleString('es-PE',{minimumFractionDigits:2,maximumFractionDigits:2});
+const $=id=>document.getElementById(id);
+const CITIES=()=>[...new Set(['Cusco','Lima',...S.stores.flatMap(s=>s.ciu)])];
+const vis=()=>S.stores.filter(s=>S.loc==='Todas'||(s.ciu.includes(S.loc)&&(!S.dis||!s.d||s.d===S.dis)));
+const mapUrl=s=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([s.n,s.d,S.loc==='Todas'?s.ciu[0]:S.loc,'Perú'].filter(Boolean).join(' '));
+let cat='Todos';
+const cats=()=>['Todos',...new Set(S.items.map(i=>i.c))];
+const low=it=>{const v=vis().map(s=>it.p[s.id]).filter(x=>x>0);return v.length?Math.min(...v):null};
+function locs(){
+  $('loc').innerHTML=[...CITIES(),'Todas'].map(c=>`<option${c===S.loc?' selected':''}>${esc(c)}</option>`).join('');
+  const ds=[...new Set(S.stores.filter(s=>s.ciu.includes(S.loc)&&s.d).map(s=>s.d))];
+  $('dis').innerHTML='<option value="">Todos los distritos</option>'+ds.map(d=>`<option${d===S.dis?' selected':''}>${esc(d)}</option>`).join('');
+  $('dis').style.display=S.loc==='Todas'||!ds.length?'none':'';
+  $('newCiu').innerHTML=CITIES().map(c=>`<option${c===(S.loc==='Todas'?'Cusco':S.loc)?' selected':''}>${esc(c)}</option>`).join('');
+}
+function facts(){
+  const known=S.items.reduce((a,i)=>a+vis().filter(s=>i.p[s.id]>0).length,0);
+  $('facts').innerHTML=[[S.items.length,'materiales'],[vis().length,'tiendas en '+(S.loc==='Todas'?'todo el Perú':S.dis||S.loc)],[known,'precios cargados']].map(([n,l])=>`<div><b>${n}</b><span>${esc(l)}</span></div>`).join('');
+}
+function quote(){
+  const sel=S.items.filter(i=>i.q>0);
+  const rows=vis().map(s=>{let t=0,miss=0;sel.forEach(i=>{const p=i.p[s.id];if(p>0)t+=p*i.q;else miss++});return{s,t,miss}});
+  const full=rows.filter(r=>!r.miss&&sel.length);
+  const max=Math.max(1,...rows.map(r=>r.t));
+  const best=full.length?full.reduce((a,b)=>b.t<a.t?b:a):null;
+  rows.sort((a,b)=>(a.miss-b.miss)||(a.t-b.t));
+  $('bars').innerHTML=sel.length?rows.map(r=>`<div class="bar${best&&r.s.id===best.s.id?' best':''}"><span class="nm">${esc(r.s.n)}</span><span class="tt num">${r.miss?'—':money(r.t)}</span><div class="tr"><div class="fl" style="width:${r.miss?0:Math.max(3,r.t/max*100)}%"></div></div>${r.miss?`<span class="ms">Le faltan ${r.miss} precio${r.miss>1?'s':''} de tu lista</span>`:''}</div>`).join(''):'<p class="sub">Pon una cantidad en algún material para ver el total por tienda.</p>';
+  $('qTitle').textContent=best?`Tu lista cuesta menos en ${best.s.n}`:'Arma tu lista de compra';
+  if(best&&full.length>1){const worst=full.reduce((a,b)=>b.t>a.t?b:a);const d=worst.t-best.t;$('save').innerHTML=`Ahorras <b class="num">${money(d)}</b> comprando en ${esc(best.s.n)} en vez de ${esc(worst.s.n)}.`;$('save').style.display=''}
+  else $('save').style.display='none';
+  $('list').innerHTML=S.items.map(i=>{const l=low(i);return`<div class="li"><label for="q-${i.id}">${esc(i.n)}<small>${esc(i.u)}${l?' · desde '+money(l):''}</small></label><input id="q-${i.id}" data-q="${i.id}" type="number" min="0" step="1" inputmode="numeric" value="${i.q||''}" placeholder="0" aria-label="Cantidad de ${esc(i.n)}"></div>`}).join('');
+}
+function table(){
+  const term=$('q').value.trim().toLowerCase();
+  const its=S.items.filter(i=>(cat==='Todos'||i.c===cat)&&i.n.toLowerCase().includes(term));
+  const st=vis();
+  const head=`<thead><tr><th>Material</th>${st.map(s=>`<th>${esc(s.n)}<span class="tag">${esc([s.k,s.d].filter(Boolean).join(' · '))}</span><a class="tag" href="${mapUrl(s)}" target="_blank" rel="noopener">Ver en mapa</a></th>`).join('')}<th>Diferencia</th></tr></thead>`;
+  const body=st.length?its.map(i=>{const l=low(i);const v=st.map(s=>i.p[s.id]).filter(x=>x>0);const hi=v.length?Math.max(...v):0;
+    return`<tr><td class="m">${esc(i.n)}<small>${esc(i.u)}</small></td>${st.map(s=>{const p=i.p[s.id];return p>0?`<td class="p num${p===l&&v.length>1?' low':''}" data-i="${i.id}" data-s="${s.id}" tabindex="0">${money(p)}</td>`:`<td class="p num na" data-i="${i.id}" data-s="${s.id}" tabindex="0">—</td>`}).join('')}<td class="d num">${v.length>1?'+'+((hi/l-1)*100).toFixed(0)+' %':''}</td></tr>`}).join(''):'';
+  $('t').innerHTML=head+'<tbody>'+(body||`<tr><td colspan="${st.length+2}">${st.length?'No hay materiales con ese nombre.':'Aún no hay tiendas en esta ubicación. Agrega una abajo.'}</td></tr>`)+'</tbody>';
+  $('cats').innerHTML=cats().map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+}
+function all(){locs();facts();quote();table()}
+function edit(td){
+  if(td.querySelector('input'))return;
+  const it=S.items.find(x=>x.id===td.dataset.i),sid=td.dataset.s,cur=it.p[sid]||'';
+  td.innerHTML=`<input type="number" min="0" step="0.01" inputmode="decimal" value="${cur}" aria-label="Precio">`;
+  const inp=td.querySelector('input');inp.focus();inp.select();
+  let closed=false;
+  const done=ok=>{if(closed)return;closed=true;if(ok){const v=parseFloat(inp.value);if(v>0)it.p[sid]=Math.round(v*100)/100;else delete it.p[sid];save()}all()};
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter')done(true);if(e.key==='Escape')done(false)});
+  inp.addEventListener('blur',()=>done(true));
+}
+$('loc').addEventListener('change',e=>{S.loc=e.target.value;S.dis='';save();all()});
+$('dis').addEventListener('change',e=>{S.dis=e.target.value;save();all()});
+$('t').addEventListener('click',e=>{const td=e.target.closest('td.p');if(td)edit(td)});
+$('t').addEventListener('keydown',e=>{const td=e.target.closest('td.p');if(td&&e.key==='Enter'&&e.target===td)edit(td)});
+$('cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){cat=b.dataset.c;table()}});
+$('q').addEventListener('input',table);
+$('list').addEventListener('change',e=>{const id=e.target.dataset.q;if(!id)return;const it=S.items.find(x=>x.id===id);it.q=Math.max(0,parseInt(e.target.value)||0);save();quote()});
+$('clear').addEventListener('click',()=>{S.items.forEach(i=>i.q=0);save();quote()});
+$('reset').addEventListener('click',()=>{const q={};S.items.forEach(i=>q[i.id]=i.q);const lc=S.loc,ds=S.dis;S=clone(BASE);S.loc=lc;S.dis=ds;S.items.forEach(i=>{if(q[i.id]!==undefined)i.q=q[i.id]});save();all();$('msg').textContent='Precios restaurados.'});
+$('addStore').addEventListener('click',()=>{const n=$('newStore').value.trim();if(!n)return;S.stores.push({id:'s'+Date.now(),n,k:'Agregada por ti',ciu:[$('newCiu').value||'Cusco'],d:$('newDis').value.trim()});$('newStore').value='';$('newDis').value='';save();all()});
+$('copy').addEventListener('click',async()=>{
+  const sel=S.items.filter(i=>i.q>0);if(!sel.length){$('msg').textContent='Primero pon cantidades.';return}
+  const lines=sel.map(i=>{const l=low(i);const st=vis().find(s=>i.p[s.id]===l);return`• ${i.q} × ${i.n} (${i.u})${l?': '+money(l)+' c/u en '+st.n:''}`});
+  const txt='Lista de materiales ('+(S.loc==='Todas'?'Perú':[S.dis,S.loc].filter(Boolean).join(', '))+')\n'+lines.join('\n')+'\n'+$('qTitle').textContent;
+  try{await navigator.clipboard.writeText(txt);$('msg').textContent='Lista copiada. Pégala en WhatsApp.'}catch(e){$('msg').textContent='No se pudo copiar automáticamente en este navegador.'}
+});
+all();
+}
+</script>
+</body>
+</html>
